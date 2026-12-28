@@ -17,13 +17,13 @@ export const Route = createFileRoute("/explore")({
       {
         name: "description",
         content:
-          "Discover Robinhood Chain traders with verified, on-chain performance histories on Amphis.",
+          "Discover Solana traders with verified, on-chain performance histories on Amphis.",
       },
       { property: "og:title", content: "Explore Traders — Amphis" },
       {
         property: "og:description",
         content:
-          "Discover Robinhood Chain traders with verified, on-chain performance histories on Amphis.",
+          "Discover Solana traders with verified, on-chain performance histories on Amphis.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -48,7 +48,7 @@ function ExplorePage() {
     <div className="container-page py-12 sm:py-16">
       <PageHeader
         title="Explore"
-        description="Trader discovery from indexed Robinhood Chain activity. No simulated traders."
+        description="Trader discovery from indexed Solana activity. No simulated traders."
       />
 
       <div className="mt-8 inline-flex rounded-md border border-border p-1">

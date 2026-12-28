@@ -9,13 +9,13 @@ import { WalletAddress } from "@/components/amphis/WalletAddress";
 import { EmptyState, ErrorState, LoadingState } from "@/components/amphis/States";
 import { FollowButton } from "@/components/amphis/FollowButton";
 import { ReputationCard } from "@/components/amphis/ReputationCard";
-import { isEvmAddress, normalizeAddress, shortenAddress } from "@/lib/evm/address";
+import { isSolanaAddress, normalizeAddress, shortenAddress } from "@/lib/solana/address";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/trader/$walletAddress")({
   head: ({ params }) => {
     const title = `Trader ${shortenAddress(params.walletAddress, 4)} — Amphis`;
-    const description = `Verified Robinhood Chain trading reputation for ${params.walletAddress}.`;
+    const description = `Verified Solana trading reputation for ${params.walletAddress}.`;
     return {
       meta: [
         { title },
@@ -37,7 +37,7 @@ const SECTIONS = [
 
 function TraderProfile() {
   const { walletAddress } = Route.useParams();
-  const valid = isEvmAddress(walletAddress);
+  const valid = isSolanaAddress(walletAddress);
 
   const profileQuery = useQuery({
     queryKey: ["profile", walletAddress],
@@ -46,7 +46,7 @@ function TraderProfile() {
       const { data, error } = await supabase
         .from("wallets")
         .select("profiles(id, username, bio, avatar_url, created_at, visibility)")
-        .eq("chain", "robinhood")
+        .eq("chain", "solana")
         .eq("address_normalized", normalizeAddress(walletAddress))
         .maybeSingle();
       if (error) throw error;

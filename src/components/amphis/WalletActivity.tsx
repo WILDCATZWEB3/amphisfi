@@ -6,7 +6,7 @@ import { Button } from "@/components/amphis/Button";
 import { supabase } from "@/integrations/supabase/client";
 import { syncMyWallet } from "@/lib/wallet-sync.functions";
 
-/** Robinhood Chain sync status and real indexed counts. No PnL, volume or rank. */
+/** Solana Mainnet sync status and real indexed counts. No PnL, volume or rank. */
 export function WalletActivity({ profileId }: { profileId: string }) {
   const qc = useQueryClient();
   const sync = useServerFn(syncMyWallet);
@@ -20,7 +20,7 @@ export function WalletActivity({ profileId }: { profileId: string }) {
       const { data: w } = await supabase
         .from("wallets")
         .select("id,sync_status,last_synced_at,backfill_complete,sync_error,blocks_processed,last_indexed_block,oldest_indexed_block")
-        .eq("profile_id", profileId).eq("chain", "robinhood").eq("is_primary", true).maybeSingle();
+        .eq("profile_id", profileId).eq("chain", "solana").eq("is_primary", true).maybeSingle();
       if (!w) return null;
       const [{ count: txCount }, { data: rows }] = await Promise.all([
         supabase.from("wallet_transactions").select("id", { count: "exact", head: true }).eq("wallet_id", w.id),

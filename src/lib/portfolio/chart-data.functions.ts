@@ -38,7 +38,7 @@ export const getWalletChartData = createServerFn({ method: "GET" })
       .select("id")
       .eq("id", data.walletId)
       .eq("profile_id", profileId)
-      .eq("chain", "robinhood")
+      .eq("chain", "solana")
       .maybeSingle();
     if (!wallet) throw new Error("Wallet not found on your account.");
 

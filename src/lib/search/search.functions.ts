@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { isEvmAddress, normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY } from "@/lib/chains/solana/config";
+import { isSolanaAddress, normalizeAddress } from "@/lib/solana/address";
 import { publicRateLimit } from "@/lib/rate-limit/public-middleware";
 
 const QuerySchema = z.object({
@@ -43,12 +44,12 @@ export const searchAmphis = createServerFn({ method: "GET" })
 
     const hits: SearchHit[] = [];
 
-    if (isEvmAddress(q)) {
+    if (isSolanaAddress(q)) {
       const addr = normalizeAddress(q);
       const { data: wallet } = await supabaseAdmin
         .from("wallets")
         .select("address,address_normalized,sync_status,profiles(username,visibility)")
-        .eq("chain", "robinhood")
+        .eq("chain", CHAIN_KEY)
         .eq("address_normalized", addr)
         .maybeSingle();
       if (wallet) {
@@ -66,7 +67,7 @@ export const searchAmphis = createServerFn({ method: "GET" })
       const { data: token } = await supabaseAdmin
         .from("evm_tokens")
         .select("chain,address,symbol,name")
-        .eq("chain", "robinhood")
+        .eq("chain", CHAIN_KEY)
         .eq("address", addr)
         .maybeSingle();
       if (token) {
@@ -101,7 +102,7 @@ export const searchAmphis = createServerFn({ method: "GET" })
         const { data: tokens } = await supabaseAdmin
           .from("evm_tokens")
           .select("chain,address,symbol,name")
-          .eq("chain", "robinhood")
+          .eq("chain", CHAIN_KEY)
           .or(`symbol.ilike.%${like}%,name.ilike.%${like}%`)
           .limit(pageSize);
         for (const t of tokens ?? []) {

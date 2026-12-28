@@ -15,7 +15,7 @@ export const Route = createFileRoute("/search")({
       { title: "Search — Amphis" },
       {
         name: "description",
-        content: "Search Amphis usernames, wallets, and indexed Robinhood Chain tokens.",
+        content: "Search Amphis usernames, wallets, and indexed Solana tokens.",
       },
     ],
   }),
@@ -102,7 +102,7 @@ function SearchPage() {
                 {hit.type === "token" ? (
                   <Link
                     to="/tokens/$chainId/$contractAddress"
-                    params={{ chainId: "4663", contractAddress: hit.address }}
+                    params={{ chainId: "101", contractAddress: hit.address }}
                     className="hover:underline"
                   >
                     Token {hit.symbol ?? "Unknown"} · {hit.address}

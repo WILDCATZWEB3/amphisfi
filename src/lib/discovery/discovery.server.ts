@@ -132,7 +132,7 @@ export async function loadPeriodTraders(period: DiscoveryPeriod): Promise<{
     .select(
       "id,address,address_normalized,sync_status,backfill_complete,ownership_verified,public_contribute,profile_id,profiles(id,username,avatar_url,visibility)",
     )
-    .eq("chain", "robinhood")
+    .eq("chain", "solana")
     .in("id", walletIds);
   if (wErr) throw wErr;
 

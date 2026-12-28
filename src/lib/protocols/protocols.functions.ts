@@ -1,3 +1,4 @@
+import { SOLANA_CHAIN_ID } from "@/lib/chains/solana/config";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -37,7 +38,7 @@ export const listProtocols = createServerFn({ method: "GET" })
       .select(
         "id,slug,name,category,website_url,docs_url,source,source_url,verification_status,chain_id,notes",
       )
-      .eq("chain_id", 4663)
+      .eq("chain_id", SOLANA_CHAIN_ID)
       .eq("verification_status", "verified")
       .order("name", { ascending: true });
     if (error) throw error;
@@ -62,7 +63,7 @@ export const listProtocols = createServerFn({ method: "GET" })
       protocol_contracts: by.get(p.id) ?? [],
     }));
     return {
-      chainId: 4663,
+      chainId: SOLANA_CHAIN_ID,
       methodology:
         "Only contracts verified from cited official sources are listed. Unknown protocols are omitted — never invented.",
       protocols: out,
@@ -80,7 +81,7 @@ export const getProtocol = createServerFn({ method: "GET" })
         "id,slug,name,category,website_url,docs_url,source,source_url,verification_status,chain_id,notes",
       )
       .eq("slug", data.slug)
-      .eq("chain_id", 4663)
+      .eq("chain_id", SOLANA_CHAIN_ID)
       .maybeSingle();
     if (error) throw error;
     if (!row) {

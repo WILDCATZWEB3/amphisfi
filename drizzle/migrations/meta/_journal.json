@@ -99,6 +99,13 @@
       "when": 1794338735221,
       "tag": "0013_ensure_profile_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798484186152,
+      "tag": "0014_solana_mainnet_migration",
+      "breakpoints": true
     }
   ]
 }

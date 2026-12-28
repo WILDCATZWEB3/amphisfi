@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isEvmAddress, normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY } from "@/lib/chains/solana/config";
+import { isSolanaAddress, normalizeAddress } from "@/lib/solana/address";
 
 async function myProfileId(supabase: { from: Function }, userId: string) {
   const { data, error } = await supabase
@@ -135,12 +136,12 @@ export const createAlert = createServerFn({ method: "POST" })
       return { ok: true as const };
     }
 
-    if (!isEvmAddress(data.contractAddress)) throw new Error("Invalid token address.");
+    if (!isSolanaAddress(data.contractAddress)) throw new Error("Invalid token address.");
     const addr = normalizeAddress(data.contractAddress);
     const { data: tok } = await context.supabase
       .from("evm_tokens")
       .select("address")
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .eq("address", addr)
       .maybeSingle();
     if (!tok) throw new Error("Token must be in the indexed registry.");
@@ -148,7 +149,7 @@ export const createAlert = createServerFn({ method: "POST" })
     const { error } = await context.supabase.from("alert_definitions").insert({
       profile_id: profileId,
       kind: "token_price",
-      chain: "robinhood",
+      chain: CHAIN_KEY,
       token_address: tok.address,
       target_price_usd: data.targetPriceUsd,
       direction: data.direction,

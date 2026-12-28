@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { isEvmAddress, normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY, SOLANA_CHAIN_ID, solscanTokenUrl } from "@/lib/chains/solana/config";
+import { isSolanaAddress, normalizeAddress } from "@/lib/solana/address";
 import { publicRateLimit } from "@/lib/rate-limit/public-middleware";
 
 export const listIndexedTokens = createServerFn({ method: "GET" })
@@ -26,14 +27,14 @@ export const listIndexedTokens = createServerFn({ method: "GET" })
     let query = supabaseAdmin
       .from("evm_tokens")
       .select("chain,address,symbol,name,decimals,created_at", { count: "exact" })
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .order("symbol", { ascending: true, nullsFirst: false })
       .range(from, to);
 
     const q = data?.q?.trim();
     if (q) {
       const like = q.replace(/[%_]/g, "").slice(0, 64);
-      if (isEvmAddress(like)) {
+      if (isSolanaAddress(like)) {
         query = query.eq("address", normalizeAddress(like));
       } else if (like.length >= 1) {
         query = query.or(`symbol.ilike.%${like}%,name.ilike.%${like}%`);
@@ -47,7 +48,7 @@ export const listIndexedTokens = createServerFn({ method: "GET" })
       pageSize,
       total: count ?? 0,
       tokens: (rows ?? []).map((t) => ({
-        chainId: 4663,
+        chainId: SOLANA_CHAIN_ID,
         chain: t.chain,
         address: t.address,
         symbol: t.symbol,
@@ -71,10 +72,10 @@ export const getIndexedToken = createServerFn({ method: "GET" })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    if (data.chainId !== 4663) {
-      return { found: false as const, reason: "Only Robinhood Chain (4663) is indexed." };
+    if (data.chainId !== SOLANA_CHAIN_ID) {
+      return { found: false as const, reason: "Only Solana Mainnet (101) is indexed." };
     }
-    if (!isEvmAddress(data.contractAddress)) {
+    if (!isSolanaAddress(data.contractAddress)) {
       return { found: false as const, reason: "Invalid contract address." };
     }
     const address = normalizeAddress(data.contractAddress);
@@ -82,7 +83,7 @@ export const getIndexedToken = createServerFn({ method: "GET" })
     const { data: token, error } = await supabaseAdmin
       .from("evm_tokens")
       .select("chain,address,symbol,name,decimals,created_at")
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .eq("address", address)
       .maybeSingle();
     if (error) throw error;
@@ -91,13 +92,13 @@ export const getIndexedToken = createServerFn({ method: "GET" })
     const { count: transferCount } = await supabaseAdmin
       .from("token_transfers")
       .select("id", { count: "exact", head: true })
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .eq("token_address", address);
 
     return {
       found: true as const,
       token: {
-        chainId: 4663,
+        chainId: SOLANA_CHAIN_ID,
         chain: token.chain,
         address: token.address,
         symbol: token.symbol,
@@ -107,7 +108,7 @@ export const getIndexedToken = createServerFn({ method: "GET" })
         transferCount: transferCount ?? null,
         priceUsd: null as number | null,
         priceAvailable: false,
-        explorerUrl: `https://robinhoodchain.blockscout.com/token/${token.address}`,
+        explorerUrl: solscanTokenUrl(token.address),
       },
     };
   });

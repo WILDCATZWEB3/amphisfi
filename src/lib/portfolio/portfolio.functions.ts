@@ -2,9 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY, WRAPPED_SOL_MINT } from "@/lib/chains/solana/config";
+import { normalizeAddress } from "@/lib/solana/address";
 
-const NATIVE = "0x0000000000000000000000000000000000000000";
+const NATIVE = WRAPPED_SOL_MINT;
 
 async function myProfileId(supabase: { from: Function }, userId: string) {
   const { data, error } = await supabase
@@ -27,7 +28,7 @@ export const listMyWallets = createServerFn({ method: "GET" })
         "id,address,address_normalized,is_primary,sync_status,backfill_complete,ownership_verified,last_synced_at",
       )
       .eq("profile_id", profileId)
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .order("is_primary", { ascending: false });
     if (error) throw error;
     return { wallets: data ?? [] };
@@ -45,7 +46,7 @@ export const getWalletPortfolio = createServerFn({ method: "GET" })
       )
       .eq("id", data.walletId)
       .eq("profile_id", profileId)
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .maybeSingle();
     if (wErr) throw wErr;
     if (!wallet) throw new Error("Wallet not found on your account.");
@@ -76,7 +77,7 @@ export const getWalletPortfolio = createServerFn({ method: "GET" })
       ? await context.supabase
           .from("evm_tokens")
           .select("address,symbol,name,decimals")
-          .eq("chain", "robinhood")
+          .eq("chain", CHAIN_KEY)
           .in("address", tokenAddrs)
       : {
           data: [] as Array<{
@@ -105,8 +106,8 @@ export const getWalletPortfolio = createServerFn({ method: "GET" })
       const m = symbols.get(token);
       return {
         token,
-        symbol: token === NATIVE ? "ETH" : (m?.symbol ?? null),
-        name: token === NATIVE ? "Ether" : (m?.name ?? null),
+        symbol: token === NATIVE ? "SOL" : (m?.symbol ?? null),
+        name: token === NATIVE ? "Solana" : (m?.name ?? null),
         quantity: v.quantity,
         costBasisUsd: v.costBasisUsd,
         // Never invent mark-to-market per position without verified prices.
@@ -122,8 +123,8 @@ export const getWalletPortfolio = createServerFn({ method: "GET" })
         : Number(snap.open_cost_basis_usd);
 
     const address = wallet.address_normalized ?? normalizeAddress(wallet.address);
-    const { getNativeEthBalance } = await import("@/lib/rpc/provider.server");
-    const eth = await getNativeEthBalance(address);
+    const { getNativeSolBalance } = await import("@/lib/rpc/provider.server");
+    const sol = await getNativeSolBalance(address);
 
     return {
       wallet: {
@@ -134,11 +135,11 @@ export const getWalletPortfolio = createServerFn({ method: "GET" })
         ownershipVerified: wallet.ownership_verified,
         lastSyncedAt: wallet.last_synced_at,
       },
-      ethBalance: eth.available ? Number(eth.balanceEth) : null,
-      ethBalanceAvailable: eth.available,
-      ethBalanceWei: eth.available ? eth.balanceWei : null,
-      ethBalanceProvider: eth.available ? eth.provider : null,
-      ethBalanceReason: eth.available ? null : eth.reason,
+      solBalance: sol.available ? Number(sol.balanceSol) : null,
+      solBalanceAvailable: sol.available,
+      solBalanceLamports: sol.available ? sol.balanceLamports : null,
+      solBalanceProvider: sol.available ? sol.provider : null,
+      solBalanceReason: sol.available ? null : sol.reason,
       positions,
       summary: {
         openCostBasisUsd: Number.isFinite(openCost) ? openCost : null,
@@ -186,7 +187,7 @@ export const getMyActivity = createServerFn({ method: "GET" })
       .from("wallets")
       .select("id,address,address_normalized")
       .eq("profile_id", profileId)
-      .eq("chain", "robinhood");
+      .eq("chain", CHAIN_KEY);
     if (data?.walletId) walletQuery = walletQuery.eq("id", data.walletId);
     const { data: wallets, error: wErr } = await walletQuery;
     if (wErr) throw wErr;

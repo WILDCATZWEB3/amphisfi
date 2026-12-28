@@ -8,7 +8,7 @@ import { WalletAddress } from "./WalletAddress";
 import { WalletButton } from "./WalletButton";
 import { supabase } from "@/integrations/supabase/client";
 import { sanitizeUsername, type MyProfile } from "@/lib/account";
-import { useWallet } from "@/lib/evm/WalletContext";
+import { useWallet } from "@/lib/solana/WalletContext";
 import { buildLinkMessage, linkWallet } from "@/lib/wallet-link.functions";
 import { polishBio } from "@/lib/ai/bio.functions";
 
@@ -210,7 +210,7 @@ export function WalletLinker({
   onLinked?: () => void;
 }) {
   const qc = useQueryClient();
-  const { address, signMessage, wrongNetwork } = useWallet();
+  const { address, signMessage } = useWallet();
   const link = useServerFn(linkWallet);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -64,6 +64,6 @@ export function rankByMetricDesc(rows: RankableRow[]): Array<RankableRow & { ran
 }
 
 export const LEADERBOARD_METHODOLOGY =
-  "Rankings use FIFO realized PnL / ROI / win rate / volume from indexed Robinhood Chain swaps only. " +
+  "Rankings use FIFO realized PnL / ROI / win rate / volume from indexed Solana Mainnet swaps only. " +
   `Wallets need complete-enough indexing, performance_ready or complete price coverage, and ≥${MIN_PRICED_TRADES} priced trades. ` +
   "Unavailable values are omitted, never ranked as zero. Prices: DefiLlama at trade time.";

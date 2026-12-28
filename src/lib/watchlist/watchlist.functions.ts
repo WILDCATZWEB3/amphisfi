@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isEvmAddress, normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY } from "@/lib/chains/solana/config";
+import { isSolanaAddress, normalizeAddress } from "@/lib/solana/address";
 
 async function myProfileId(supabase: { from: Function }, userId: string) {
   const { data, error } = await supabase
@@ -85,7 +86,7 @@ export const getMyWatchlist = createServerFn({ method: "GET" })
         ? context.supabase
             .from("evm_tokens")
             .select("address,symbol,name")
-            .eq("chain", "robinhood")
+            .eq("chain", CHAIN_KEY)
             .in("address", tokenAddrs)
         : Promise.resolve({
             data: [] as Array<{ address: string; symbol: string | null; name: string | null }>,
@@ -112,7 +113,7 @@ export const getMyWatchlist = createServerFn({ method: "GET" })
           : null,
         token: i.token_address
           ? {
-              chain: i.chain ?? "robinhood",
+              chain: i.chain ?? CHAIN_KEY,
               address: i.token_address,
               symbol: tMap.get(i.token_address)?.symbol ?? null,
               name: tMap.get(i.token_address)?.name ?? null,
@@ -138,12 +139,12 @@ export const addWatchlistItem = createServerFn({ method: "POST" })
     const watchlistId = await ensureDefaultWatchlist(context.supabase, profileId);
 
     if (data.itemType === "wallet") {
-      if (!isEvmAddress(data.address)) throw new Error("Invalid wallet address.");
+      if (!isSolanaAddress(data.address)) throw new Error("Invalid wallet address.");
       const addr = normalizeAddress(data.address);
       const { data: wallet } = await context.supabase
         .from("wallets")
         .select("id")
-        .eq("chain", "robinhood")
+        .eq("chain", CHAIN_KEY)
         .eq("address_normalized", addr)
         .maybeSingle();
       if (!wallet) throw new Error("Wallet is not indexed on Amphis yet.");
@@ -173,19 +174,19 @@ export const addWatchlistItem = createServerFn({ method: "POST" })
       return { ok: true as const };
     }
 
-    if (!isEvmAddress(data.contractAddress)) throw new Error("Invalid token address.");
+    if (!isSolanaAddress(data.contractAddress)) throw new Error("Invalid token address.");
     const token = normalizeAddress(data.contractAddress);
     const { data: tok } = await context.supabase
       .from("evm_tokens")
       .select("address")
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .eq("address", token)
       .maybeSingle();
     if (!tok) throw new Error("Token is not in the indexed registry yet.");
     const { error } = await context.supabase.from("watchlist_items").insert({
       watchlist_id: watchlistId,
       item_type: "token",
-      chain: "robinhood",
+      chain: CHAIN_KEY,
       token_address: tok.address,
     });
     if (error && error.code !== "23505") throw error;

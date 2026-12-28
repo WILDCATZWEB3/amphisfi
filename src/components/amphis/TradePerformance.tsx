@@ -4,11 +4,11 @@ import { useState } from "react";
 import { Card, CardHeader } from "@/components/amphis/Card";
 import { EmptyState, LoadingState } from "@/components/amphis/States";
 import { supabase } from "@/integrations/supabase/client";
-import { normalizeAddress, shortenAddress } from "@/lib/evm/address";
+import { normalizeAddress, shortenAddress } from "@/lib/solana/address";
 import { cn } from "@/lib/utils";
-import { ROBINHOOD_EXPLORER } from "@/lib/chains/robinhood/config";
+import { solscanTxUrl, WRAPPED_SOL_MINT } from "@/lib/chains/solana/config";
 
-const NATIVE = "0x0000000000000000000000000000000000000000";
+const NATIVE = WRAPPED_SOL_MINT;
 const usd = (v: unknown) =>
   v === null || v === undefined ? "—" : Number(v).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const signed = (v: unknown) => (v === null || v === undefined ? "—" : `${Number(v) > 0 ? "+" : ""}${usd(v)}`);
@@ -22,14 +22,14 @@ const COMPLETENESS: Record<string, string> = {
   insufficient: "Not enough priced trades",
 };
 
-/** Real trades, values at trade time and FIFO gains/losses for one Robinhood Chain wallet. */
+/** Real trades, values at trade time and FIFO gains/losses for one Solana Mainnet wallet. */
 export function TradePerformance({ address }: { address: string }) {
   const [period, setPeriod] = useState<(typeof PERIODS)[number][0]>("all");
   const q = useQuery({
     queryKey: ["trade-performance", normalizeAddress(address)],
     queryFn: async () => {
       const { data: w } = await supabase.from("wallets").select("id")
-        .eq("chain", "robinhood").eq("address_normalized", normalizeAddress(address)).maybeSingle();
+        .eq("chain", "solana").eq("address_normalized", normalizeAddress(address)).maybeSingle();
       if (!w) return null;
       const [{ data: snaps }, { data: trades }, { data: pnl }] = await Promise.all([
         supabase.from("evm_performance_snapshots").select("*").eq("wallet_id", w.id),
@@ -38,7 +38,7 @@ export function TradePerformance({ address }: { address: string }) {
       ]);
       const tokens = [...new Set((trades ?? []).flatMap((t) => [t.sold_token, t.bought_token]))].filter((t) => t !== NATIVE);
       const { data: meta } = tokens.length
-        ? await supabase.from("evm_tokens").select("address,symbol").eq("chain", "robinhood").in("address", tokens)
+        ? await supabase.from("evm_tokens").select("address,symbol").eq("chain", "solana").in("address", tokens)
         : { data: [] };
       return {
         snaps: snaps ?? [], trades: trades ?? [],
@@ -58,7 +58,7 @@ export function TradePerformance({ address }: { address: string }) {
       </Card>
     );
   }
-  const sym = (t: string) => (t === NATIVE ? "ETH" : d.symbols.get(t) ?? shortenAddress(t, 4));
+  const sym = (t: string) => (t === NATIVE ? "SOL" : d.symbols.get(t) ?? shortenAddress(t, 4));
   const s = d.snaps.find((x) => x.period === period);
   const stat = "rounded-md border border-border p-3";
 
@@ -105,7 +105,7 @@ export function TradePerformance({ address }: { address: string }) {
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               {s.performance_ready ? "Performance ready." : `${COMPLETENESS[s.data_completeness] ?? s.data_completeness}.`}
-              {(s.unclassified_tx_count ?? 0) > 0 ? " Some transactions could not be classified (e.g. sales paid out in ETH by a contract), so results may be incomplete." : ""}
+              {(s.unclassified_tx_count ?? 0) > 0 ? " Some transactions could not be classified (e.g. multi-leg or program-routed instructions), so results may be incomplete." : ""}
               {" "}Prices: DefiLlama at trade time. Cost basis: first in, first out.
             </p>
           </>
@@ -127,7 +127,7 @@ export function TradePerformance({ address }: { address: string }) {
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {t.direction ?? "SWAP"} · {t.block_time ? new Date(t.block_time).toLocaleString() : "Unknown time"}
-                    {" · "}<a className="underline" href={`${ROBINHOOD_EXPLORER}/tx/${t.transaction_hash}`} target="_blank" rel="noreferrer">tx</a>
+                    {" · "}<a className="underline" href={solscanTxUrl(t.transaction_hash)} target="_blank" rel="noreferrer">tx</a>
                   </p>
                 </div>
                 <div className="text-right">

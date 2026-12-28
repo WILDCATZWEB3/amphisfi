@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <p className="container-page mt-4 text-[11px] text-muted-foreground">
-        Analytics only. Not financial advice. Not affiliated with Robinhood.
+        Analytics only. Not financial advice.
       </p>
     </footer>
   );

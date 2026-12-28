@@ -146,7 +146,7 @@ export async function enqueueDueWalletSyncs(limit = 20) {
   const { data: wallets } = await supabaseAdmin
     .from("wallets")
     .select("id,sync_status,backfill_complete")
-    .eq("chain", "robinhood")
+    .eq("chain", "solana")
     .in("sync_status", ["never_synced", "partial", "failed", "completed"])
     .order("last_synced_at", { ascending: true, nullsFirst: true })
     .limit(limit);
@@ -170,13 +170,13 @@ export async function processWalletSyncJob(walletId: string) {
     .maybeSingle();
   if (!wallet) throw new Error("Wallet missing");
 
-  const { syncRobinhoodWallet } = await import("@/lib/chains/robinhood/sync.server");
-  const result = await syncRobinhoodWallet(wallet.id);
+  const { syncSolanaWallet } = await import("@/lib/chains/solana/sync.server");
+  const result = await syncSolanaWallet(wallet.id);
   if (result.status === "failed") throw new Error(result.error ?? "sync failed");
 
-  const { detectTrades } = await import("@/lib/chains/robinhood/trades.server");
+  const { detectTrades } = await import("@/lib/chains/solana/trades.server");
   const { valueTrades, recalcPnl } = await import("@/lib/pnl/fifo.server");
-  await detectTrades(wallet.id, (wallet.address_normalized ?? wallet.address).toLowerCase());
+  await detectTrades(wallet.id, (wallet.address_normalized ?? wallet.address).trim());
   const pending = await valueTrades(wallet.id);
   await recalcPnl(wallet.id);
 

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/protocols/")({
       { title: "Protocols — Amphis" },
       {
         name: "description",
-        content: "Verified Robinhood Chain protocol contracts only. Unknown stays unknown.",
+        content: "Verified Solana Mainnet DEX programs only. Unknown stays unknown.",
       },
     ],
   }),
@@ -47,7 +47,7 @@ function ProtocolsPage() {
     <div className="container-page py-12 sm:py-16">
       <PageHeader
         title="Protocols"
-        description="Robinhood Chain contracts verified from cited official sources. Nothing is invented."
+        description="Solana Mainnet DEX programs verified from cited official sources. Nothing is invented."
       />
       <p className="mt-2 text-sm text-muted-foreground">{q.data?.methodology}</p>
       {!protocols.length ? (

@@ -142,7 +142,7 @@ function PrivacySettingsPage() {
           {!wallets.length ? (
             <EmptyState
               title="No linked wallets"
-              description="Link a Robinhood Chain wallet on My Profile first."
+              description="Link a Solana wallet on My Profile first."
             />
           ) : (
             <ul className="space-y-3">

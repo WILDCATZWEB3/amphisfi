@@ -9,7 +9,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/amphis/States
 import { PerformanceCharts } from "@/components/amphis/PerformanceCharts";
 import { WalletAddress } from "@/components/amphis/WalletAddress";
 import { getWalletPortfolio, listMyWallets } from "@/lib/portfolio/portfolio.functions";
-import { ROBINHOOD_EXPLORER } from "@/lib/chains/robinhood/config";
+import { solscanTxUrl } from "@/lib/chains/solana/config";
 
 export const Route = createFileRoute("/_authenticated/portfolio")({
   head: () => ({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/portfolio")({
       {
         name: "description",
         content:
-          "Wallet-level Robinhood Chain portfolio from indexed FIFO lots. No invented balances.",
+          "Wallet-level Solana Mainnet portfolio from indexed FIFO lots. No invented balances.",
       },
     ],
   }),
@@ -71,7 +71,7 @@ function PortfolioPage() {
         <div className="mt-8">
           <EmptyState
             title="No linked wallets"
-            description="Link a Robinhood Chain wallet on My Profile, then sync to build portfolio lots."
+            description="Link a Solana Mainnet wallet on My Profile, then sync to build portfolio lots."
           />
         </div>
       ) : (
@@ -113,11 +113,11 @@ function PortfolioPage() {
                       : " · Connected (not ownership-verified)"}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    ETH balance:{" "}
-                    {portQ.data.ethBalanceAvailable && portQ.data.ethBalance !== null
-                      ? `${portQ.data.ethBalance} ETH`
-                      : `Unavailable${portQ.data.ethBalanceReason ? ` (${portQ.data.ethBalanceReason})` : ""}`}
-                    {portQ.data.ethBalanceProvider ? ` · via ${portQ.data.ethBalanceProvider}` : ""}
+                    SOL balance:{" "}
+                    {portQ.data.solBalanceAvailable && portQ.data.solBalance !== null
+                      ? `${portQ.data.solBalance} SOL`
+                      : `Unavailable${portQ.data.solBalanceReason ? ` (${portQ.data.solBalanceReason})` : ""}`}
+                    {portQ.data.solBalanceProvider ? ` · via ${portQ.data.solBalanceProvider}` : ""}
                   </p>
                 </Card>
 
@@ -208,7 +208,7 @@ function PortfolioPage() {
                               ·{" "}
                               <a
                                 className="underline"
-                                href={`${ROBINHOOD_EXPLORER}/tx/${t.transaction_hash}`}
+                                href={solscanTxUrl(t.transaction_hash)}
                                 target="_blank"
                                 rel="noreferrer"
                               >

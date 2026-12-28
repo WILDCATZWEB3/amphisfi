@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/watchlist")({
       { title: "Watchlist — Amphis" },
       {
         name: "description",
-        content: "Save indexed Robinhood Chain wallets, traders, and tokens on Amphis.",
+        content: "Save indexed Solana wallets, traders, and tokens on Amphis.",
       },
     ],
   }),
@@ -149,7 +149,7 @@ function WatchlistPage() {
                   {item.itemType === "token" && item.token ? (
                     <Link
                       to="/tokens/$chainId/$contractAddress"
-                      params={{ chainId: "4663", contractAddress: item.token.address }}
+                      params={{ chainId: "101", contractAddress: item.token.address }}
                       className="hover:underline"
                     >
                       {item.token.symbol ?? "Unknown"} · {item.token.address}

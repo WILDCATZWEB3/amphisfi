@@ -1,22 +1,38 @@
 import { describe, expect, test } from "bun:test";
 
-import { describeRpcConfig, isLikelyApiKey, resolveRobinhoodRpcUrl } from "../lib/rpc/resolve-url";
+import {
+  describeRpcConfig,
+  publicSolanaRpcFallback,
+  resolveSolanaRpcUrl,
+} from "../lib/rpc/resolve-url";
 
-describe("resolveRobinhoodRpcUrl", () => {
+describe("resolveSolanaRpcUrl", () => {
   test("passes through https urls", () => {
-    expect(resolveRobinhoodRpcUrl("https://example.com/v2/abc")).toBe("https://example.com/v2/abc");
+    const u = "https://mainnet.helius-rpc.com/?api-key=secret12345678901234";
+    expect(resolveSolanaRpcUrl(u)).toBe(u);
+    const d = describeRpcConfig(u);
+    expect(d.configured).toBe(true);
+    expect(d.mode).toBe("full_url");
+    expect(d.host).toBe("mainnet.helius-rpc.com");
+    expect(JSON.stringify(d)).not.toContain("secret");
   });
-  test("builds alchemy url from bare key without exposing it in describe", () => {
-    const key = "AbCdEfGhIjKlMnOpQrStUvWxYz12";
-    const url = resolveRobinhoodRpcUrl(key);
-    expect(url).toBe(`https://robinhood-mainnet.g.alchemy.com/v2/${key}`);
+
+  test("builds Helius mainnet url from bare api key without exposing it in describe", () => {
+    const key = "abcDEF1234567890_xyz-key";
+    expect(resolveSolanaRpcUrl(key)).toBe(`https://mainnet.helius-rpc.com/?api-key=${key}`);
     const d = describeRpcConfig(key);
-    expect(d.mode).toBe("alchemy_key");
+    expect(d.configured).toBe(true);
+    expect(d.mode).toBe("helius_key");
+    expect(d.host).toBe("mainnet.helius-rpc.com");
     expect(JSON.stringify(d)).not.toContain(key);
   });
-  test("rejects empty / junk", () => {
-    expect(resolveRobinhoodRpcUrl("")).toBeNull();
-    expect(resolveRobinhoodRpcUrl("not a key")).toBeNull();
-    expect(isLikelyApiKey("short")).toBe(false);
+
+  test("rejects empty / junk and exposes public mainnet fallback", () => {
+    expect(resolveSolanaRpcUrl("")).toBeNull();
+    expect(resolveSolanaRpcUrl("   ")).toBeNull();
+    expect(resolveSolanaRpcUrl("not a key with spaces")).toBeNull();
+    expect(describeRpcConfig("").mode).toBe("missing");
+    expect(describeRpcConfig("bad value").mode).toBe("invalid");
+    expect(publicSolanaRpcFallback()).toBe("https://api.mainnet-beta.solana.com");
   });
 });

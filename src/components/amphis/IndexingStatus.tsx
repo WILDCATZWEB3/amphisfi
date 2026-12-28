@@ -3,20 +3,20 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardHeader } from "@/components/amphis/Card";
 import { LoadingState } from "@/components/amphis/States";
 import { supabase } from "@/integrations/supabase/client";
-import { normalizeAddress } from "@/lib/evm/address";
+import { normalizeAddress } from "@/lib/solana/address";
 
 const LABEL: Record<string, string> = {
   never_synced: "Not synced", syncing: "Syncing", partial: "Partially synced", completed: "Synced", failed: "Sync failed",
 };
 
-/** Read-only, real indexing state for any Robinhood Chain wallet. */
+/** Read-only, real indexing state for any Solana Mainnet wallet. */
 export function IndexingStatus({ address }: { address: string }) {
   const q = useQuery({
     queryKey: ["indexing-status", normalizeAddress(address)],
     queryFn: async () => {
       const { data: w } = await supabase.from("wallets")
         .select("id,sync_status,last_synced_at,last_indexed_block,oldest_indexed_block")
-        .eq("chain", "robinhood").eq("address_normalized", normalizeAddress(address)).maybeSingle();
+        .eq("chain", "solana").eq("address_normalized", normalizeAddress(address)).maybeSingle();
       if (!w) return null;
       const { count } = await supabase.from("wallet_transactions").select("id", { count: "exact", head: true }).eq("wallet_id", w.id);
       return { w, txs: count ?? 0 };

@@ -6,7 +6,7 @@
 
 - App: Lovable / TanStack Start (this repo)
 - Database: Lovable Cloud (Supabase-compatible Postgres) with Drizzle SQL migrations in `drizzle/migrations/`
-- Chain data: server-side Alchemy (or `ROBINHOOD_RPC_URL`) + public RPC fallback
+- Chain data: server-side `SOLANA_RPC_URL` (Helius, QuickNode, Triton, or custom Mainnet RPC) + public RPC fallback
 
 ## Environment variables (server)
 
@@ -15,9 +15,9 @@
 | `SUPABASE_URL`              | yes                  | Database / auth API                                                                            |
 | `SUPABASE_PUBLISHABLE_KEY`  | yes                  | User-scoped Supabase client                                                                    |
 | `SUPABASE_SERVICE_ROLE_KEY` | yes                  | Server writes (indexing, analytics) — never expose to browser                                  |
-| `ROBINHOOD_RPC_URL`         | strongly recommended | Alchemy (or other) Robinhood Chain RPC; used for sync + live ETH balance                       |
-| `VITE_ROBINHOOD_CHAIN_ID`   | optional             | Defaults to `4663`                                                                             |
-| `VITE_ROBINHOOD_RPC_URL`    | optional             | **Public** RPC for wallet `wallet_addEthereumChain` only — do not put Alchemy keys in `VITE_*` |
+| `SOLANA_RPC_URL`         | strongly recommended | Dedicated Solana Mainnet RPC (Helius, QuickNode, Triton, or custom); used for sync + live SOL balance                       |
+| `VITE_SOLANA_CHAIN_ID`   | optional             | Defaults to `101` (Solana Mainnet)                                                                             |
+| `VITE_SOLANA_RPC_URL`    | optional             | **Public** RPC for Optional public Solana Mainnet RPC for client display — never put private RPC keys in `VITE_*` |
 | `AMPHIS_ADMIN_USER_IDS`     | optional             | Comma-separated auth user UUIDs for `/admin`                                                   |
 | `EMAIL_PROVIDER`            | optional             | Set to `resend` to enable email; omit/`none` keeps email off                                   |
 | `RESEND_API_KEY`            | if email on          | Resend API key — never commit                                                                  |
@@ -99,7 +99,7 @@ Build command (both): `bun install --frozen-lockfile && bun run build`
 
 ### 2) Shared environment variables (set on both services)
 
-Required: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ROBINHOOD_RPC_URL`  
+Required: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SOLANA_RPC_URL`  
 Optional: `AMPHIS_ADMIN_USER_IDS`, `EMAIL_PROVIDER`, `RESEND_API_KEY`, `EMAIL_FROM`, worker tuning vars, rate-limit vars.
 
 ### 3) Database

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about")({
       { title: "About — Amphis" },
       {
         name: "description",
-        content: "What Amphis is: Robinhood Chain trading analytics and reputation.",
+        content: "What Amphis is: Solana trading analytics and reputation.",
       },
     ],
   }),
@@ -21,7 +21,7 @@ function Page() {
       <PageHeader title="About" description="Amphis · amphisfi · Your trading reputation." />
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>
-          Amphis is a Robinhood Chain–native trading analytics and trader reputation product. It
+          Amphis is a Solana-native trading analytics and trader reputation product. It
           indexes real on-chain activity, detects swaps where evidence supports it, prices trades
           when a verified source covers the asset, and computes FIFO cost basis and performance
           metrics from that evidence.
@@ -30,12 +30,12 @@ function Page() {
           Amphis is <strong className="text-foreground">not</strong> a broker, custodian, or
           execution venue. It does not sign or broadcast transactions for you. It is{" "}
           <strong className="text-foreground">
-            not affiliated with, endorsed by, or partnered with Robinhood Markets, Inc.
+            independent on-chain analytics built for Solana traders.
           </strong>{" "}
           or its affiliates unless a separate written agreement exists.
         </p>
         <p>
-          <strong className="text-foreground">Data sources:</strong> Robinhood Chain RPC via Alchemy
+          <strong className="text-foreground">Data sources:</strong> Solana Mainnet RPC
           (when configured), DefiLlama historical/current prices where coverage exists, and
           user-provided profile data (username, bio, avatar). Missing prices are shown as
           unavailable — never invented as zero.

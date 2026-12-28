@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "@/components/amphis/Navbar";
 import { Footer } from "@/components/amphis/Footer";
-import { WalletProvider } from "@/lib/evm/WalletContext";
+import { WalletProvider } from "@/lib/solana/WalletContext";
 
 function NotFoundComponent() {
   return (
@@ -83,13 +83,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Amphis — Your trading reputation." },
       {
         name: "description",
-        content: "Turn your real Robinhood Chain trading activity into a reputation you can prove.",
+        content: "Turn your real Solana trading activity into a reputation you can prove.",
       },
       { name: "author", content: "Amphis" },
       { property: "og:title", content: "Amphis — Your trading reputation." },
       {
         property: "og:description",
-        content: "Turn your real Robinhood Chain trading activity into a reputation you can prove.",
+        content: "Turn your real Solana trading activity into a reputation you can prove.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/amphis/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/amphis/States";
 import { getFollowingActivity } from "@/lib/portfolio/following-activity.functions";
 import { getMyActivity, listMyWallets } from "@/lib/portfolio/portfolio.functions";
-import { ROBINHOOD_EXPLORER } from "@/lib/chains/robinhood/config";
+import { solscanTxUrl } from "@/lib/chains/solana/config";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/activity")({
@@ -191,7 +191,7 @@ function EventList({ events, showTrader }: { events: Ev[]; showTrader?: boolean 
               {" · "}
               <a
                 className="underline"
-                href={`${ROBINHOOD_EXPLORER}/tx/${e.transactionHash}`}
+                href={solscanTxUrl(e.transactionHash)}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -12,7 +12,7 @@ Decision: extend the existing TanStack Start + Lovable Cloud app in place. Do **
 | Google + X auth             | Lovable Cloud / Supabase auth                 | Existing OAuth                          |
 | Username claim, avatar, bio | `_authenticated/me`, onboarding, ProfileForms | Unchanged                               |
 | Wallet link (signature)     | `wallet-link.functions.ts`                    | Ownership verification via message sign |
-| Robinhood Chain sync        | `chains/robinhood/sync.server.ts`             | Alchemy asset transfers + log fallback  |
+| Solana Mainnet sync        | `chains/robinhood/sync.server.ts`             | Alchemy asset transfers + log fallback  |
 | Trade detection             | `chains/robinhood/trades.server.ts`           | Parser versioned                        |
 | Pricing                     | `prices/defillama.server.ts`                  | Misses stored as null                   |
 | FIFO PnL                    | `pnl/fifo.server.ts`                          | Exact decimals via numeric              |
@@ -95,7 +95,7 @@ Railway LIVE VERIFIED deploy, email notifications, protocol registry, Redis, Wal
 | Atomic worker claim + lease    | migration 0012 `claim_worker_job`, `src/lib/worker/claim.ts`, tests         |
 | Bare Alchemy key → RPC URL     | `src/lib/rpc/resolve-url.ts` (never logs key)                               |
 | Email channel (opt-in)         | `src/lib/email/provider.ts` — Resend; off without config                    |
-| Protocol registry              | `/protocols`, verified Uniswap SDK RH contracts only                        |
+| Protocol registry              | `/protocols`, verified Jupiter / Raydium / Pump.fun / Meteora / Orca SDK RH contracts only                        |
 | Public rate limits             | `publicRateLimit` on explore/leaderboard/search/tokens/reputation/protocols |
 | tsc cleanups                   | className, optional chaining, index access, exclude bun tests from tsc      |
 

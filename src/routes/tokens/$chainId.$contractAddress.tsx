@@ -9,7 +9,7 @@ export const Route = createFileRoute("/tokens/$chainId/$contractAddress")({
   head: ({ params }) => ({
     meta: [
       { title: `Token ${params.contractAddress} — Amphis` },
-      { name: "description", content: `Indexed Robinhood Chain token ${params.contractAddress}.` },
+      { name: "description", content: `Indexed Solana Mainnet token ${params.contractAddress}.` },
     ],
   }),
   component: TokenDetailPage,
@@ -60,7 +60,7 @@ function TokenDetailPage() {
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Chain</dt>
-            <dd>Robinhood Chain ({t.chainId})</dd>
+            <dd>Solana Mainnet ({t.chainId})</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Contract</dt>

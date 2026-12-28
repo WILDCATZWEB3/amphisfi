@@ -12,7 +12,7 @@ export const Route = createFileRoute("/tokens/")({
       { title: "Tokens — Amphis" },
       {
         name: "description",
-        content: "Robinhood Chain tokens discovered from real indexed transfers.",
+        content: "Solana Mainnet tokens discovered from real indexed transfers.",
       },
     ],
   }),
@@ -32,7 +32,7 @@ function TokensPage() {
     <div className="container-page py-12 sm:py-16">
       <PageHeader
         title="Tokens"
-        description="Only assets seen in indexed Robinhood Chain activity. Missing price is shown as unavailable, never zero."
+        description="Only assets seen in indexed Solana Mainnet activity. Missing price is shown as unavailable, never zero."
       />
       <form
         className="mt-8 flex gap-3"
@@ -63,7 +63,7 @@ function TokensPage() {
         ) : !query.data?.tokens.length ? (
           <EmptyState
             title="No indexed tokens yet"
-            description="Tokens appear after wallets sync real ERC-20 transfers on Robinhood Chain."
+            description="Tokens appear after wallets sync real SPL token swaps and transfers on Solana Mainnet."
           />
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">

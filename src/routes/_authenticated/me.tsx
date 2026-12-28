@@ -18,12 +18,12 @@ export const Route = createFileRoute("/_authenticated/me")({
       { title: "My Profile — Amphis" },
       {
         name: "description",
-        content: "Manage your Amphis identity, picture and verified Robinhood Chain wallet.",
+        content: "Manage your Amphis identity, picture and verified Solana wallet.",
       },
       { property: "og:title", content: "My Profile — Amphis" },
       {
         property: "og:description",
-        content: "Manage your Amphis identity, picture and verified Robinhood Chain wallet.",
+        content: "Manage your Amphis identity, picture and verified Solana wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

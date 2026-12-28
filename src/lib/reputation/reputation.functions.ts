@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { isEvmAddress, normalizeAddress } from "@/lib/evm/address";
+import { CHAIN_KEY } from "@/lib/chains/solana/config";
+import { isSolanaAddress, normalizeAddress } from "@/lib/solana/address";
 import { computeReputationV1, REPUTATION_VERSION } from "./score";
 import { publicRateLimit } from "@/lib/rate-limit/public-middleware";
 
@@ -9,7 +10,7 @@ export const getWalletReputation = createServerFn({ method: "GET" })
   .middleware([publicRateLimit])
   .inputValidator((d: unknown) => z.object({ address: z.string().min(1) }).parse(d))
   .handler(async ({ data }) => {
-    if (!isEvmAddress(data.address)) {
+    if (!isSolanaAddress(data.address)) {
       return {
         found: false as const,
         reason: "Invalid wallet address.",
@@ -20,7 +21,7 @@ export const getWalletReputation = createServerFn({ method: "GET" })
     const { data: wallet } = await supabaseAdmin
       .from("wallets")
       .select("id,sync_status,address_normalized")
-      .eq("chain", "robinhood")
+      .eq("chain", CHAIN_KEY)
       .eq("address_normalized", addr)
       .maybeSingle();
     if (!wallet) {

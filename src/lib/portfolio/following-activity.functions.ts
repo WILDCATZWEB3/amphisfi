@@ -55,7 +55,7 @@ export const getFollowingActivity = createServerFn({ method: "GET" })
     const { data: wallets, error: wErr } = await context.supabase
       .from("wallets")
       .select("id,profile_id,address,address_normalized")
-      .eq("chain", "robinhood")
+      .eq("chain", "solana")
       .in("profile_id", profileIds);
     if (wErr) throw wErr;
     if (!wallets?.length) {

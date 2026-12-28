@@ -33,7 +33,7 @@ function Page() {
           forged analytics, impersonation). We may suspend accounts that violate these terms.
         </p>
         <p>
-          Amphis is not affiliated with Robinhood. Chain names and trademarks belong to their
+          Amphis is an independent analytics platform. Chain names and trademarks belong to their
           respective owners.
         </p>
 

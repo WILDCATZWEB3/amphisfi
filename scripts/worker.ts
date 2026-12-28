@@ -2,7 +2,7 @@
  * Amphis durable worker entrypoint.
  * Run as a separate Railway service: `bun run worker`
  *
- * Requires SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (+ ROBINHOOD_RPC_URL recommended).
+ * Requires SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (+ SOLANA_RPC_URL recommended).
  * Does not expose secrets. Graceful shutdown on SIGINT/SIGTERM.
  */
 import { randomUUID } from "node:crypto";

@@ -15,7 +15,7 @@ export const getAdminOverview = createServerFn({ method: "GET" })
       supabaseAdmin
         .from("wallets")
         .select("id,address,sync_status,sync_error,last_synced_at,backfill_complete,chain")
-        .eq("chain", "robinhood")
+        .eq("chain", "solana")
         .order("last_synced_at", { ascending: true, nullsFirst: true })
         .limit(100),
       supabaseAdmin
@@ -48,7 +48,7 @@ export const getAdminOverview = createServerFn({ method: "GET" })
       jobs: jobs.data ?? [],
       dataQuality: {
         alertCounts,
-        note: "Token price alerts evaluate only when DefiLlama returns a real robinhood:price; missing prices skip trigger (never invented).",
+        note: "Token price alerts evaluate only when DefiLlama returns a real solana:<mint> price; missing prices skip trigger (never invented).",
       },
       audit: audit.data ?? [],
     };

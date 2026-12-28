@@ -2,7 +2,7 @@ import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { shortenAddress } from "@/lib/evm/address";
+import { shortenAddress } from "@/lib/solana/address";
 
 export function WalletAddress({
   address,
