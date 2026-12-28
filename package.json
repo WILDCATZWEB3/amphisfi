@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "bun test src/test",
     "worker": "bun run scripts/worker.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "start": "node .output/server/index.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

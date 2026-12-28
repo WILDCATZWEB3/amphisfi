@@ -92,8 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Turn your real Solana trading activity into a reputation you can prove.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/amphis-logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@amphisfi" },
+      { name: "twitter:image", content: "/amphis-logo.png" },
     ],
     links: [
       {

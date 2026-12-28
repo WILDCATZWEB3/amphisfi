@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="mt-24 border-t border-border py-10">
       <div className="container-page flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <BrandMark className="h-8 w-11" alt="" />
+          <BrandMark className="h-8 w-8" alt="" />
           <div>
             <p className="text-sm font-medium">Amphis</p>
             <p className="mt-1 text-xs text-muted-foreground">Your trading reputation.</p>

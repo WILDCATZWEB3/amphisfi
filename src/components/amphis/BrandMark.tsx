@@ -1,4 +1,3 @@
-import logoAsset from "@/assets/amphis-logo.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({
@@ -8,5 +7,11 @@ export function BrandMark({
   className?: string;
   alt?: string;
 }) {
-  return <img src={logoAsset.url} alt={alt} className={cn("object-contain", className)} />;
+  return (
+    <img
+      src="/amphis-logo.png"
+      alt={alt}
+      className={cn("rounded-md object-contain", className)}
+    />
+  );
 }

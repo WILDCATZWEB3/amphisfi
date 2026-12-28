@@ -50,7 +50,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
-          <BrandMark className="h-7 w-9" alt="" />
+          <BrandMark className="h-7 w-7" alt="" />
           <span className="text-base font-semibold tracking-tight">Amphis</span>
         </Link>
 
